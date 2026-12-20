@@ -1,0 +1,31 @@
+{
+  "as_of": "2026-12-12",
+  "currency": "USD per 1M tokens",
+  "usd_cny": 7.1,
+  "source": "LiteLLM model_prices_and_context_window.json 与 models.dev，优先取模型厂商官方 API 标价",
+  "note": "按 API 标价折算：未命中缓存的输入按输入价，缓存读取按缓存价，输出（含推理）按输出价。未单列的缓存写入和缓存状态未知的输入按普通输入计价，未加收写入溢价。订阅、包月或中转的实际付款与此不同。",
+  "models": [
+    {"id":"gpt-6.1-sol", "label":"GPT-6.1 Sol", "vendor":"OpenAI", "match":["^gpt-6\\.1-sol"], "price":[2, 0.1, 10]},
+    {"id":"gpt-6.2-sol", "label":"GPT-6.2 Sol", "vendor":"OpenAI", "match":["^gpt-6\\.2-sol"], "price":[2, 0.1, 10]},
+    {"id":"gpt-6-sol", "label":"GPT-6 Sol", "vendor":"OpenAI", "match":["^gpt-6-sol"], "price":[2, 0.2, 10]},
+    {"id":"gpt-6-luna", "label":"GPT-6 Luna", "vendor":"OpenAI", "match":["^gpt-6-luna"], "price":[0.1, 0.01, 0.5]},
+    {"id":"gpt-6.3-astra", "label":"GPT-6.3 Astra", "vendor":"OpenAI", "match":["^gpt-6\\.3-astra"], "price":[8, 0.4, 40]},
+    {"id":"gpt-6.2-astra", "label":"GPT-6.2 Astra", "vendor":"OpenAI", "match":["^gpt-6\\.2-astra"], "price":[8, 0.4, 40]},
+    {"id":"gpt-6-astra", "label":"GPT-6 Astra", "vendor":"OpenAI", "match":["^gpt-6-astra"], "price":[10, 1, 50]},
+    {"id":"gpt-5.6-luna", "label":"GPT-5.6 Luna", "vendor":"OpenAI", "match":["^gpt-5\\.6-luna"], "price":[0.2, 0.02, 1.2]},
+    {"id":"claude-opus-5-5", "label":"Claude Opus 5.5", "vendor":"Anthropic", "match":["claude-opus-5-5"], "price":[4, 0.2, 20]},
+    {"id":"claude-sonnet-5-5", "label":"Claude Sonnet 5.5", "vendor":"Anthropic", "match":["claude-sonnet-5-5"], "price":[2, 0.1, 10]},
+    {"id":"deepseek-v4.1-flash", "label":"DeepSeek V4.1 Flash", "vendor":"DeepSeek", "match":["deepseek-v4\\.?1-flash", "^deepseek-flash$"], "price":[0.3, 0.006, 1.2]},
+    {"id":"deepseek-v4-flash", "label":"DeepSeek V4 Flash", "vendor":"DeepSeek", "match":["deepseek-v4-flash", "^xopdsv4flash"], "price":[0.3, 0.006, 1.2]},
+    {"id":"deepseek-v4-pro", "label":"DeepSeek V4 Pro", "vendor":"DeepSeek", "match":["deepseek-v4-pro"], "price":[1.32, 0.044, 3.96]},
+    {"id":"minimax-m4", "label":"MiniMax M4", "vendor":"MiniMax", "match":["^minimax-m4"], "price":[0.8, 0.05, 3.1]},
+    {"id":"hy4", "label":"混元 Hy4", "vendor":"腾讯", "match":["^hy4$"], "price":[0.834, 0.042, 2.501]},
+    {"id":"hy4-flash", "label":"混元 Hy4 Flash", "vendor":"腾讯", "match":["^hy4 ?flash"], "price":null},
+    {"id":"glm-5.3", "label":"GLM-5.3", "vendor":"智谱", "match":["^glm-5\\.3$"], "price":[1.4, 0.26, 4.4]},
+    {"id":"glm-5.3-flash", "label":"GLM-5.3 Flash", "vendor":"智谱", "match":["glm-5[.-]3-flash"], "price":[0.15, 0.03, 0.5]},
+    {"id":"kimi-k3.1-pro", "label":"Kimi K3.1 Pro", "vendor":"月之暗面", "match":["^kimi-k3\\.1-pro"], "price":[2, 0.2, 10]},
+    {"id":"gemini-4-hydrogen", "label":"Gemini 4 Hydrogen", "vendor":"Google", "match":["^gemini-4-hydrogen"], "price":null},
+    {"id":"composer-1.5", "label":"Cursor Composer 1.5", "vendor":"Cursor", "match":["^composer-1\\.5"], "price":null},
+    {"id":"free", "label":"免费模型", "vendor":"", "match":["-free$"], "price":[0, 0, 0]}
+  ]
+}

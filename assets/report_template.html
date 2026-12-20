@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181411">
+<title>__TITLE__</title><meta name="description" content="你的 AI 年度报告：整屏翻完一年的故事，揭晓年度称号，带走海报和年度长图。"><style>__REPORT_CSS__
+__Q_ART__</style></head>
+<body>
+<a class="skip" href="#main">跳至正文</a><div id="tip" role="tooltip"></div>
+<main id="main" tabindex="-1">
+<h1 class="sr">__YEAR__ · AI 年度报告</h1>
+
+<section class="leaf" id="home" aria-label="年度总览"><div class="home" id="homeRoot"></div></section>
+
+<section class="leaf" id="story" hidden aria-labelledby="story-title" aria-roledescription="年度故事">
+<h2 class="sr" id="story-title">A 面 · 年度故事</h2>
+<div class="machine story-machine">
+  <header class="story-head metal">
+    <div class="story-tools"><a class="hardware story-home" href="#home" title="回到首页（Esc）">⌂ 首页</a>
+    <button type="button" class="hardware story-menu-btn" id="storyMenuBtn" aria-expanded="false" aria-controls="storyMenu" title="目录（M）">☰ 目录</button></div>
+    <div class="lcd story-lcd"><span id="storyCounter"></span><b id="storyName"></b></div>
+    <nav class="story-dots" id="storyDots" aria-label="选择章节"></nav>
+    <div class="story-links"><a href="#calendar">数据明细</a><a href="#studio" class="take">保存分享</a></div>
+  </header>
+  <div class="story-body">
+    <div class="story-stage" id="storyStage" aria-live="polite"></div>
+    <div class="story-menu" id="storyMenu" hidden role="dialog" aria-label="全部章节">
+      <div class="menu-head"><b>全部章节</b><span>点一章直接跳过去 · 快捷键：← → 翻页，[ ] 切章，P 自动播放，S 开关音乐，Esc 回首页</span><button type="button" class="menu-close" data-close>关闭 ×</button></div>
+      <div class="menu-tracks"></div>
+      <div class="menu-links"><a href="#home" class="home-link">⌂ 首页总览</a><a href="#calendar">节律与日历</a><a href="#numbers">工具用量</a><a href="#models">模型与花费</a><a href="#projects">项目明细</a><a href="#studio" class="take">保存分享</a></div>
+    </div>
+  </div>
+  <footer class="story-transport metal">
+    <button type="button" class="hardware" id="storyPrev">◀ 上一页</button>
+    <button type="button" class="hardware story-ch" id="storyPrevCh" title="上一首（[）" aria-label="上一首">⏮</button>
+    <div class="story-tape-wrap"><div class="story-tape" aria-hidden="true"><i id="storyTape"></i></div><span id="storyPageNo"></span></div>
+    <button type="button" class="hardware story-ch" id="storyNextCh" title="下一首（]）" aria-label="下一首">⏭</button>
+    <button type="button" class="hardware story-auto" id="storyAuto" aria-pressed="false" title="自动播放（P）">▶ 自动播放</button>
+    <button type="button" class="hardware hot" id="storyNext">下一页 ▶</button>
+  </footer>
+</div>
+</section>
+
+<section class="leaf bside" id="calendar" hidden aria-labelledby="calendar-title">
+__APPBAR__
+<div class="machine rhythm-machine"><div class="spindle" aria-hidden="true"></div><div class="rhythm-body">
+  <div class="oscilloscope glass"><div class="module-heading"><h2 id="calendar-title" class="logotype">年度节律</h2></div>
+    <dl class="wave-facts" id="waveFacts"></dl>
+    <div class="wave-field"><div class="wave-grid" id="wave-grid" role="group" aria-label="按月份选择，波形高度表示每日提问量"><canvas id="daily-wave" width="960" height="260" aria-hidden="true"></canvas><div class="pick-months"></div><div class="playhead" aria-hidden="true"><span></span></div></div>
+    <div class="wave-scale"><span>一月</span><span>六月</span><span>十二月</span></div></div>
+  </div>
+  <div class="month-readout metal" aria-live="polite"><h3 id="month-name" class="lcd"></h3><p><b id="month-messages"></b><span>次提问</span></p><p><b id="month-days"></b><span>个活跃日</span></p><div class="claude-print" aria-hidden="true"></div></div></div>
+  <div class="rhythm-transport metal"><input type="range" min="1" max="12" step="1" id="month-slider" aria-label="选择月份"><button type="button" class="hardware" id="month-prev">上一月</button><button type="button" class="hardware hot" id="month-next">下一月</button></div>
+</div>
+<div class="detail-rack">
+<section class="ruled" id="daily"><div class="sec-head"><h3>活跃日历</h3><span class="hint">颜色越深，可核验用量越多</span></div>
+<div class="heat-scroll" tabindex="0" aria-label="全年活跃日历，窄屏可横向滑动"><div class="heat-inner"><div id="heatMonths"></div><div id="heat"></div></div></div>
+<div class="heat-foot"><div class="legend">少 <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><i data-l="5"></i> 多</div><div id="heatStat"></div></div><div id="daycard" aria-live="polite">选一天查看提问、会话和用量。</div></section>
+<div class="two-col ruled"><section id="rhythm"><h3 id="rhythmTitle"></h3><p id="rhythmLead"></p><div class="hours" id="hours"></div><div id="metrics"></div></section>
+<section class="night-panel" id="night"><span class="kicker">AFTER HOURS</span><h3>最后一场夜谈</h3><div id="nightCard"></div><div id="nightStats"></div><div id="nightStrip"></div><p class="hint" id="nightHint"></p></section></div>
+<section id="persona" class="ruled backstage" aria-labelledby="pass-title">
+<div class="pass-frame metal"><div class="pass-face">
+<img src="__PASS__" alt="" class="pass-portrait"><div class="pass-content">
+<header><span>我的年度侧写</span><span id="pass-year"></span></header>
+<h3 id="pass-title"></h3><dl class="pass-readings">
+<div><dt>黄金时段</dt><dd id="pass-hour"></dd></div>
+<div><dt>该时段提问</dt><dd id="pass-count"></dd></div>
+<div><dt>首席搭档</dt><dd id="pass-partner"></dd></div>
+<div><dt>已解锁称号</dt><dd id="pass-honors"></dd></div></dl></div></div>
+<div class="pass-foot"><span id="pass-project"></span><span class="pass-actions"><a class="pass-link" href="#page-reveal">看称号揭晓 ↗</a><a id="pass-collect" class="hardware" href="#studio">收藏称号海报</a></span></div></div></section>
+</div></section>
+
+<section class="leaf bside" id="numbers" hidden aria-labelledby="usage-title">
+__APPBAR__
+<div class="machine inner-machine"><div class="spindle" aria-hidden="true"></div><div class="module-heading inner-head"><h2 id="usage-title" class="logotype">工具用量</h2></div>
+<div class="mixer"><div class="glass mixer-display"><h3>年度 Token 用量</h3>
+<div id="usage-mode" role="group" aria-label="选择用量口径"><button type="button" aria-pressed="true">总处理量</button><button type="button" aria-pressed="false">扣除已知缓存</button><button type="button" aria-pressed="false">仅输出</button></div>
+<div aria-live="polite"><div class="digit-display" id="numTitle"></div><div id="numExact"></div><p id="numLead"></p></div><div class="share-strip" id="shareStrip" aria-label="各工具占比"></div><div id="tokenBars"></div></div><div class="metal mixer-readout"><div class="lcd">用量分项</div><div id="numGrid"></div><div class="claude-print" aria-hidden="true"></div></div></div></div>
+<details class="detail-rack token-ledger"><summary>逐项对账 <span id="cut-label"></span></summary><div id="usage-ledger"></div><p id="check-hint"></p><button type="button" id="save-ledger">下载用量明细 CSV ↓</button></details>
+<div class="detail-rack"><p id="numHint" class="notice"></p><section id="tools"><h3>工具使用时间线</h3><p>选择工具查看使用日期、会话与模型。</p><div id="timeline"></div><div id="toolDetail" aria-live="polite"></div></section>
+<details class="source-sheet" id="sources"><summary>数据来源与覆盖范围</summary><div class="table-scroll" id="sourceTable"></div><p id="noteBox"></p></details></div></section>
+
+<section class="leaf bside" id="models" hidden aria-labelledby="models-title">
+__APPBAR__
+<div class="machine inner-machine"><div class="spindle" aria-hidden="true"></div><div class="module-heading inner-head"><h2 id="models-title" class="logotype">模型与花费</h2></div>
+<div class="mixer"><div class="glass mixer-display"><h3>按 API 标价折算的年度账单</h3><div class="digit-display" id="costTitle"></div><p id="costLead"></p><div id="modelBars"></div></div>
+<div class="metal mixer-readout"><div class="lcd">账单分项</div><div id="costGrid"></div></div></div></div>
+<div class="detail-rack"><section><div class="sec-head"><h3>全部模型</h3><span class="hint" id="modelCount"></span></div><div class="table-scroll" id="modelTable"></div></section>
+<section><h3>每个工具用了哪些模型</h3><div class="tool-models" id="toolModels"></div></section>
+<details class="source-sheet" id="pricing"><summary>计价口径</summary><div id="priceNote"></div><div class="table-scroll" id="priceTable"></div></details></div></section>
+
+<section class="leaf bside" id="projects" hidden aria-labelledby="projects-title">
+__APPBAR__
+<div class="machine inner-machine"><div class="spindle" aria-hidden="true"></div><div class="module-heading inner-head"><h2 id="projects-title" class="logotype">项目档案</h2></div>
+<div class="catalog"><div class="glass library"><p id="projLead"></p><div class="tabs" id="projTabs" role="group" aria-label="项目排序"></div><div id="projList"></div><button id="all-projects" class="text-action" hidden></button></div>
+<aside class="metal catalog-side"><div class="lcd">项目索引</div><figure class="library-art"><img src="__LIBRARY__" alt="GLM、Kimi、Grok 与 Qwen 的档案室碟面"></figure><dl class="side-stats" id="projStats"></dl><p>展开项目可查看会话使用的工具、工作目录和归属依据。</p><button id="q-egg-open" class="hardware mascot-action" type="button" aria-haspopup="dialog" data-mascot-action><i class="q-icon"></i>隐藏音轨 · 猜题领票</button></aside></div></div>
+<div class="detail-rack review-rack"><details class="review" id="projectReview" hidden><summary id="reviewSummary"></summary><div class="review-list" id="reviewList"></div></details></div></section>
+
+<section class="leaf" id="studio" hidden aria-labelledby="studio-title">
+__APPBAR__
+<div class="machine studio-machine"><div class="tray">
+<button type="button" class="paper-plane" id="open-proof" aria-label="放大当前海报"><img class="poster-image" id="poster-preview" alt="可单独保存的年度海报"></button></div>
+<div class="studio-controls metal"><div class="meter" aria-hidden="true"></div><h2 id="studio-title">海报工坊</h2>
+<div class="size-bank" role="group" aria-label="选择海报比例"><button class="hardware" type="button" data-poster-size="poster">3:4</button><button class="hardware" type="button" data-poster-size="tall">9:16</button><button class="hardware" type="button" data-poster-size="square">1:1</button></div>
+<button class="hardware hot save" id="poster-save" disabled>保存海报<span class="gpt-sticker" aria-hidden="true"></span></button>
+<button class="hardware" id="copy-caption">▤ 复制配文</button></div></div>
+<div class="longshot-band"><div><b>年度长图</b><span>年度数字、各章亮点和全部称号，拼成一张 1080 宽的竖图，适合发朋友圈和小红书。不含项目名和路径。</span></div><button type="button" class="hardware hot" id="longshot-open">生成年度长图</button></div>
+<div class="detail-rack sleeve-settings"><div class="album-selector">
+<h3>我的称号海报 <small id="titleThemeCount"></small></h3><div class="poster-themes" id="titleThemes" role="group" aria-label="选择称号海报"></div>
+<h3>年度海报</h3><div class="poster-themes" id="baseThemes" role="group" aria-label="选择年度海报"></div>
+<h3>未点亮 <small>达到门槛后自动解锁，里程碑可先导出挑战样张</small></h3><div class="poster-themes locked-themes" id="lockedThemes" role="group" aria-label="未点亮的称号"></div>
+</div><aside class="caption-card"><h3>朋友圈配文</h3><p id="poster-caption"></p><button type="button" class="text-action" id="large-proof">放大看图</button><p class="hint"><span id="proofLabel"></span><br>手机可长按大图保存</p></aside></div><div class="share-feedback" hidden><i class="q-icon q-chatgpt"></i><p id="share-status" role="status"></p></div>
+<img id="scene-hero" alt="" src="__SCENE_HERO__" hidden><img id="sleeve-plate" src="__SLEEVE__" alt="" hidden><img id="thumb-mixtape" src="__ART_MIXTAPE__" alt="" hidden><img id="thumb-archive" src="__ART_ARCHIVE__" alt="" hidden><img id="cartridge-art" src="__CARTRIDGE__" alt="" hidden></section>
+</main>
+<footer class="imprint"><span>个人 AI 年报 · <time id="genAt"></time></span><a href="#sources">统计口径 ↗</a></footer>
+<dialog id="q-comic" aria-labelledby="q-comic-title"><header class="bonus-top"><h2 id="q-comic-title">隐藏音轨</h2><form method="dialog"><button type="submit" aria-label="关闭隐藏音轨">关闭 ×</button></form></header>
+<section id="bonus-question"><h3>猜猜最忙那天，我问了几次？</h3><div class="quiz-console"><img src="__DJ__" alt="戴着耳机的鲸鱼娘在唱片台等你选数字"><div id="bonus-choices" aria-label="选择提问次数"></div></div><p role="status" id="bonus-hint"></p></section>
+<section id="bonus-prize" hidden><h3 id="bonus-prize-title" tabindex="-1">你的纪念票已出仓</h3><div class="ticket-slot"></div><img id="bonus-ticket" alt="你的纪念票"><button id="ticket-save" class="hardware hot" type="button" disabled>保存纪念票</button><p id="ticket-status" role="status"></p></section>
+<img hidden src="__STAMP__" id="stamp-art" alt=""></dialog>
+<dialog id="proof-dialog" aria-label="海报大图"><form method="dialog"><button type="submit">关闭大图 ×</button></form><div class="proof-sheet"><img alt="可长按保存的海报大图" id="proof-image"></div></dialog>
+<dialog id="longshot-dialog" aria-labelledby="longshot-title"><header class="longshot-top"><h2 id="longshot-title">年度长图</h2><span id="longshot-size"></span><button type="button" class="hardware hot" id="longshot-save" disabled>保存长图</button><form method="dialog"><button type="submit">关闭 ×</button></form></header>
+<div class="longshot-scroll"><p id="longshot-status" role="status">正在拼版…</p><img id="longshot-image" alt="年度长图预览"></div><p class="hint longshot-hint">手机可长按长图保存。长图只用汇总数字、工具名、模型名和插画。</p></dialog>
+<script id="payload" type="application/json">__DATA__</script><script id="prices" type="application/json">__PRICES__</script><script>__FACTS_JS__</script><script>__CHARTS_JS__</script><script>__REPORT_UI_JS__</script><script>__MODELS_JS__</script><script>__STORY_JS__</script><script>__AUDIO_JS__</script><script>__BONUS_JS__</script><script>__REPORT_POSTER_JS__</script><script>__LONGSHOT_JS__</script></body></html>
