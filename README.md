@@ -24,6 +24,47 @@ python scripts/render.py --data out/data.json --out out/AI年度报告-2026.html
 
 想当 Skill 用：把整个 `ai-year-review` 文件夹放进 WorkBuddy 的技能目录（设置 → 技能 → 打开技能目录）或 Claude Code 的 `~/.claude/skills/`，重启后在对话里说「帮我生成 2026 年 AI 年度报告」。
 
+## 效果预览
+
+**电脑端报告页面**（离线 HTML，上面三步跑完就是这个）
+
+| 首页总览 | 模型排行榜 | 24 小时作息 |
+|:---:|:---:|:---:|
+| ![首页总览](docs/preview/01-overview.jpg) | ![模型排行榜](docs/preview/02-model-rank.jpg) | ![24 小时作息](docs/preview/03-clock.jpg) |
+
+| 称号墙 · 29 枚称号 | 海报工坊 · 保存分享 | 连续活跃日历 |
+|:---:|:---:|:---:|
+| ![称号墙](docs/preview/05-title-wall.jpg) | ![海报工坊](docs/preview/06-studio.jpg) | ![连续活跃日历](docs/preview/04-streak.jpg) |
+
+**数据明细与手机端**
+
+| B 面 · 节律与日历 | 手机版 · 称号墙 |
+|:---:|:---:|
+| ![节律与日历](docs/preview/07-calendar.jpg) | <img src="docs/preview/08-mobile.jpg" width="300" alt="手机版称号墙"> |
+
+## 它生成什么
+
+除了能翻着看的报告，下面这些是报告里可以直接导出、发出去的东西：
+
+**称号海报**：在报告的「保存分享 → 海报工坊」里选 3:4、9:16 或 1:1 尺寸导出 PNG，附带一段可一键复制的朋友圈文案。
+
+| 五十亿调音师 | 万金唱片 | 本命模型 | 头号金主 |
+|:---:|:---:|:---:|:---:|
+| ![五十亿调音师](docs/output/poster-1.jpg) | ![万金唱片](docs/output/poster-2.jpg) | ![本命模型](docs/output/poster-3.jpg) | ![头号金主](docs/output/poster-4.jpg) |
+
+**年度长图**：报告里一键导出，1080 宽、约 1.4 万像素高；下图是把长图切成四段并排的预览。
+
+![年度长图分段预览](docs/output/long-shot-preview.jpg)
+
+<details>
+<summary>展开完整年度长图（缩略版 360 × 4889）</summary>
+
+<img src="docs/output/long-shot.jpg" width="300" alt="年度长图">
+
+</details>
+
+> 以上预览图使用测试数据生成，数字仅作示例。
+
 ## 它会读什么
 
 只读取本机已安装工具留下的记录，不登录账号、不联网：
